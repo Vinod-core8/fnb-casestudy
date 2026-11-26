@@ -955,7 +955,7 @@ section:last-of-type{padding-block:clamp(36px,5vw,56px)}
 @media (max-width:820px){
  .cs{grid-template-columns:minmax(0,1fr)!important}
  .cs-media{max-width:none;display:flex;justify-content:center}
- .cs-media .phone{position:static;width:150px}
+ .cs-media .phone{position:relative;top:auto;width:150px}
  .cs-block:has(#csPlan){display:none}
 }
 
@@ -991,6 +991,14 @@ section:last-of-type{padding-block:clamp(36px,5vw,56px)}
   .app-item{grid-template-columns:40px minmax(0,1fr) auto}
   .app-item img,.app-item .slot{width:40px;height:40px}
 }
+
+
+/* ===== safety net: every video frame contains its video, on every browser ===== */
+.phone,.cs-media .phone,.reel .phone,.infl-reel .phone,.hero-visual .phone{position:relative!important;overflow:hidden!important;isolation:isolate;contain:paint;transform:translateZ(0);cursor:pointer}
+.phone>video,.phone>img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover}
+.cs,.cs-media,.infl-reel,.reel,#case-studies,.steps,.work{position:relative}
+.cs-media .play,.reel .play,.infl-reel .play,.reel .badge,.infl-reel .badge,.reel .cap,.infl-reel .cap{position:absolute}
+@media (max-width:820px){.cs-media .phone{position:relative!important;top:auto!important;width:150px!important;max-width:100%}}
 
 @media (prefers-reduced-motion: reduce){.btn,.aura i{animation:none!important}}
 
@@ -1031,7 +1039,7 @@ section:last-of-type{padding-block:clamp(36px,5vw,56px)}
       <div class="menu-lines" aria-label="At a glance">
         <div class="ml"><span>Appearances before booking</span><i></i><b class="num">7×</b></div>
         <div class="ml"><span>Verified-lead guarantee</span><i></i><b class="num">100%</b></div>
-        <div class="ml"><span>Hyperlocal radius</span><i></i><b class="num">3–5 km</b></div>
+        <div class="ml"><span>Plans from</span><i></i><b class="num">₹75K</b></div>
       </div>
     </div>
     <div class="hero-visual">
@@ -1096,10 +1104,10 @@ section:last-of-type{padding-block:clamp(36px,5vw,56px)}
         <div class="tier"><span class="mono">Launch Buzz</span><b>15+</b><small>creators incl. 1 macro</small><em class="num">₹69,999<i>/campaign</i></em></div>
       </div>
       <div class="infl-reel">
-        <button class="phone" id="infPhone" type="button" aria-label="Play creator-led reel: A girls’ night out at Stories">
+        <div class="phone" id="infPhone" role="button" tabindex="0" aria-label="Play creator-led reel: A girls’ night out at Stories">
           <video id="infVid" muted playsinline loop preload="none" aria-hidden="true"></video>
           <span class="badge">Creator-led</span><span class="cap">A girls’ night out · Stories</span><span class="play" aria-hidden="true">▶</span>
-        </button>
+        </div>
         <p class="note">Presenter-led reel, the format creators post. + GST · creator fees billed at actuals.</p>
       </div>
     </div>
@@ -1175,7 +1183,7 @@ section:last-of-type{padding-block:clamp(36px,5vw,56px)}
       <ul class="ticks">
         <li><span><b>Event boosts</b>, not always-on</span></li>
         <li><span><b>WhatsApp</b> is the form</span></li>
-        <li><span><b>3–5 km</b> radius, <b>100%</b> verified leads</span></li>
+        <li><span><b>Hyperlocal</b> targeting, <b>100%</b> verified leads</span></li>
       </ul>
       <div class="bill">
         <div class="ml"><span>Meta / month</span><i></i><b class="num">₹65K</b></div>
@@ -1387,7 +1395,7 @@ section:last-of-type{padding-block:clamp(36px,5vw,56px)}
     </div>
     <article class="cs" id="cs" aria-live="polite">
       <div class="cs-media">
-        <button class="phone" id="csPhone" type="button" aria-label="Play this brand's reel"><video id="csVid" muted playsinline loop preload="none" aria-hidden="true"></video><span class="play" aria-hidden="true">▶</span></button>
+        <div class="phone" id="csPhone" role="button" tabindex="0" aria-label="Play this brand's reel"><video id="csVid" muted playsinline loop preload="none" aria-hidden="true"></video><span class="play" aria-hidden="true">▶</span></div>
       </div>
       <div class="cs-body">
         <span class="cs-kind" id="csKind"></span>
@@ -1447,7 +1455,7 @@ section:last-of-type{padding-block:clamp(36px,5vw,56px)}
         <h3>Performance Marketing</h3>
         <p class="stag">Hyperlocal Meta &amp; Google ads that bring bookings, not just likes.</p>
         <div class="srows"><div class="srow"><span><b>Meta Ads</b><small>Instagram + Facebook</small></span><b class="num">₹16,999/mo</b></div><div class="srow"><span><b>Meta + Google Ads</b><small>adds Search &amp; Maps ads</small></span><b class="num">₹24,999/mo</b></div></div>
-        <ul class="pl"><li>Geo-fenced 3–5 km targeting</li><li>Booking, call &amp; WhatsApp campaigns</li><li>Retargeting viewers &amp; visitors</li><li>Weekly optimisation · monthly report</li><li>100% verified-lead guarantee</li></ul>
+        <ul class="pl"><li>Geo-fenced hyperlocal targeting</li><li>Booking, call &amp; WhatsApp campaigns</li><li>Retargeting viewers &amp; visitors</li><li>Weekly optimisation · monthly report</li><li>100% verified-lead guarantee</li></ul>
         <p class="sfoot">+ GST · ad spend paid separately (suggested ₹15,000–25,000/month)</p>
       </article>
       <article class="sc">
@@ -1548,7 +1556,7 @@ section:last-of-type{padding-block:clamp(36px,5vw,56px)}
   <img id="lbImg" alt="" hidden>
 </div>
 
-<footer><div class="wrap"><span style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><img class="foot-logo" src="logo-wide.webp" alt="Core8 Media" width="148" height="22" loading="lazy">© 2026 · F&amp;B case study</span><span>Figures are monthly planning targets.</span></div></footer>
+<footer><div class="wrap"><span style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><img class="foot-logo" src="logo-wide.webp" alt="Core8 Media" width="148" height="22" loading="lazy">© 2026 · F&amp;B case study · v37</span><span>Figures are monthly planning targets.</span></div></footer>
 
 <script>
 (()=>{
@@ -1784,6 +1792,7 @@ function renderCS(i){csCur=i;const d=CS[i];
 let csVis=false;const csIO=('IntersectionObserver' in window&&!reduce&&!saveData)?new IntersectionObserver(([e])=>{csVis=e.isIntersecting;if(csVis){if(!csv.src)csv.src=U(''+CS[csCur].reel+'.mp4');csv.play().catch(()=>{})}else csv.pause()},{threshold:.4}):null;
 csIO&&csIO.observe($('#csPhone'));
 $('#csPhone').addEventListener('click',()=>{csv.pause();const r=CS[csCur].reel;openLB('v',U(''+r+'.mp4'),U(''+r+'.webp'))});
+[$('#csPhone'),$('#infPhone')].forEach(el=>el&&el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click()}}));
 $$('.cs-tab').forEach(t=>t.addEventListener('click',()=>{$$('.cs-tab').forEach(x=>x.setAttribute('aria-selected',x===t));renderCS(+t.dataset.c)}));
 renderCS(0);
 
@@ -1840,6 +1849,7 @@ const links=$$('.nav a');
 if('IntersectionObserver' in window){
   const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));const st=e.target.id==='steps';ddb.classList.toggle('on',st);$$('#ddMenu a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
   ['steps','work','case-studies','packages'].forEach(id=>so.observe(document.getElementById(id)));
+  new IntersectionObserver(([e])=>{if(e.isIntersecting){links.forEach(a=>a.classList.remove('on'));ddb.classList.remove('on')}},{rootMargin:'-45% 0px -50% 0px'}).observe(document.querySelector('.hero'));
 }
 })();
 </script>
